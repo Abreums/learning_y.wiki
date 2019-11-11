@@ -32,4 +32,22 @@ WHERE                                               \
    
 ## Buscando árvore de categorias
 
+'''   
+"#% impex.setLocale( new Locale( ""pt"" , """" ) );"
 
+# Macros / Replacement Parameter definitions
+$productCatalog=pifpafb2bProductCatalog
+$productCatalogName=Pif Paf B2b Product Catalog
+$catalogVersion=catalogversion(catalog(id[default=$productCatalog]),version[default='Online'])[unique=true,default=$productCatalog:Online]
+$supercategories=source(code, $catalogVersion)[unique=true]
+$categories=target(code, $catalogVersion)[unique=true]
+$catalogVersion=catalogversion(catalog(id[default=$productCatalog]),version[default='Online'])[unique=true,default=$productCatalog:Online]
+$lang=en
+
+# Insert Categories
+INSERT_UPDATE CategoryCategoryRelation ; $categories       ; $supercategories
+
+"#% impex.exportItemsFlexibleSearch( ""SELECT {fat.code}, {chi.code} FROM {CategoryCategoryRelation AS ccr JOIN Category! as fat ON {fat.pk} = {ccr.source} JOIN Category! as chi ON {chi.pk} = {ccr.target}} WHERE {duplicate}='false'"")"
+
+   
+'''
