@@ -30,4 +30,6 @@ WHERE                                               \
    AND {C:id}='$catalogId'                          \   
      ""  );"   
    
-   
+## Buscando árvore de categorias
+
+
