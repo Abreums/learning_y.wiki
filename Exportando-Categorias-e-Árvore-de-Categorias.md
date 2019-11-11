@@ -14,13 +14,13 @@ Para exportar categorias:
     
 Para exportar relações de categoria pai x categoria filha:    
     
-> $productCatalog=pifpafb2bProductCatalog    
-> $productCatalogName=Pif Paf B2b Product Catalog    
-> $catalogVersion=catalogversion(catalog(id[default=$productCatalog]),version[default='Online'])[unique=true,default=$productCatalog:Online] 
-> $supercategories=source(code, $catalogVersion)[unique=true]   
-> $categories=target(code, $catalogVersion)[unique=true]      
+> $productCatalog=pifpafb2bProductCatalog   
+> $productCatalogName=Pif Paf B2b Product Catalog   
+> $catalogVersion=catalogversion(catalog(id[default=$productCatalog]),version[default='Online'])[unique=true,default=$productCatalog:Online]   
+> $supercategories=source(code)[unique=true]   
+> $categories=target(code)[unique=true]   
+>      
+> INSERT_UPDATE CategoryCategoryRelation;pk;$supercategories;$categories   
 >   
-> INSERT_UPDATE CategoryCategoryRelation;pk;$supercategories;$categories
+>"#% impex.exportItemsFlexibleSearch(""SELECT {ccr.pk},{super.code},{cat.code} FROM {CategoryCategoryRelation AS ccr JOIN Category! AS super ON {ccr.source}={super.pk} JOIN Category! AS cat ON {ccr.target}={cat.pk}} WHERE {super.catalogversion}=8796126052953"");"   
 >   
-> "#% impex.exportItemsFlexibleSearch(""SELECT {ccr.pk},{super.code},{cat.code} FROM {CategoryCategoryRelation AS ccr JOIN Category! AS super ON {ccr.source}={super.pk} JOIN Category! AS cat ON {ccr.target}={cat.pk}} WHERE {super.catalogversion}=
-8796126052953"");"  
