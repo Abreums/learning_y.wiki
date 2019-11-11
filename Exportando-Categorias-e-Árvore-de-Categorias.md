@@ -23,4 +23,5 @@ Para exportar relações de categoria pai x categoria filha:
 >   
 > INSERT_UPDATE CategoryCategoryRelation;pk;$supercategory;$category
 >   
-> "#% impex.exportItemsFlexibleSearch(""SELECT {c.pk} FROM {CategoryCategoryRelation AS ccr JOIN Category! AS super ON {ccr.source}={super.pk} JOIN Category! AS cat ON {ccr.target}={cat.pk}} WHERE {super.catalogversion}=8796126052953"");"  
+> "#% impex.exportItemsFlexibleSearch(""SELECT {ccr.pk},{super.code},{cat.code} FROM {CategoryCategoryRelation AS ccr JOIN Category! AS super ON {ccr.source}={super.pk} JOIN Category! AS cat ON {ccr.target}={cat.pk}} WHERE {super.catalogversion}=
+8796126052953"");"  
