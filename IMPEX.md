@@ -5,6 +5,8 @@
 '''python
 select {c.name[pt]}, {c.code[pt]} from {Category! as c}
 '''
+Obs.: __Category!__ o ponto de exclamação faz com que as categorias filhas (especializadas) não sejam incluídas na pesquisa.
+
 ## Consultando hierarquia de categorias
 '''python
 Select {fat.code}, {chi.code} FROM {CategoryCategoryRelation AS ccr
