@@ -35,7 +35,7 @@ Extração de: pk + catalogVersion + code + aprovalStatus + unit + summary + des
 > $version=     
 > INSERT_UPDATE Product; pk; catalogVersion(catalog(id),version)[unique=true]; code[unique=true];  approvalStatus(itemtype(code),code)[allownull=true]; contentUnit(code); description[lang=pt]; ean; manufacturerAID; manufacturerName; name[lang=pt]; unit(code);      
 >     
-> "#% impex.exportItems(""SELECT {P:pk} FROM {Product as P}, {CatalogVersion as CV}, {Catalog as C} WHERE {P:catalogversion}={CV:PK} AND {CV:catalog}={C:PK} AND {C:id}='$catalog' AND {CV:version}='$version'"");"
+> "#% impex.exportItems(""SELECT {P:pk},{P:code},{P:name},{P:commercialName},{P:approvalStatus},{P:contenUnit}, {P:ean},{P:manufacturerAID},{P:manufacturerName},{P:unit},{C:name}, {CV:version} FROM {Product as P JOIN CatalogVersion as CV ON {P:catalogversion}={CV:PK} JOIN Catalog as C ON  {CV:catalog}={C:PK}} WHERE {C:id}='pifpafb2bProductCatalog' AND {CV:version}='Online'"");"
 >    
     
 
