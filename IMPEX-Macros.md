@@ -2,7 +2,7 @@
    
 Definição de Macros:   
    
-'''IMPEX:   
+'''C     
    
 # Macros / Replacement Parameter definitions
 $productCatalog=productCatalog
