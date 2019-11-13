@@ -38,5 +38,10 @@ Extração de: pk + catalogVersion + code + aprovalStatus + unit + summary + des
 > "#% impex.exportItemsFlexibleSearch(""SELECT {P:pk},{P:code},{P:name},{P:approvalStatus}, {P:ean}, {P:commercialName}, {P:manufacturerAID},{P:manufacturerName},{U:code},{C:name}, {CV:version} FROM {Product as P JOIN CatalogVersion as CV ON {P:catalogversion}={CV:PK} JOIN Catalog as C ON {CV:catalog}={C:PK} JOIN Unit AS U ON {P:unit}={U:pk}} WHERE {C:id}='pifpafb2bProductCatalog' AND {CV:version}='Online'"");"
 >    
     
+### CategoryProductRelation   
+>   
+>   select {CPR:pk},{C:code}, {P:code} from {CategoryProductRelation AS CPR JOIN Category AS C ON {CPR:source}={C:pk} JOIN Product AS P ON {CPR:target}={P:pk}}   
+>   
+    
 
 
