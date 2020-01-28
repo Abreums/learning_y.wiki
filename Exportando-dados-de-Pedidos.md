@@ -1,1 +1,10 @@
+$productCatalog=pifpafb2bProductCatalog
+$productCatalogName=Pif Paf B2b Product Catalog
+$catalogVersion=catalogversion(catalog(id[default=$productCatalog]),version[default='Online'])[unique=true,default=$productCatalog:Online]
+
+INSERT_UPDATE Order;pk;code[unique=true];name[lang=pt]
+"#% impex.exportItemsFlexibleSearch(""SELECT {ord.pk} order_pk, {ord.code} order_code, {paym.paymentcondition} payment_condition, {paym.paymentform} payment_form, {paym.minimumordervalue} payment_minimum_order_value, {paym.salesorganization} payment_sales_organization, {ord.totalprice} order_total_price, {ord.user}  order_user,{basesite.uid} base_site, {ord.purchaseordernumber} order_purchase_order_number, {ord.totalpricewithst} order_total_price_with_st, {shipdt.salesregion} shipmentdate_sales_region, {shipdt.salesorganization} shipmentdate_sales_organization, {shipdt.shipdate} shipmentdate_date, {shipdt.shipdatelimit} shipmentdate_date_limit, {ord.totalst} order_total_st, {ord.erpordernumber} order_erp_number, {ord.creditlimit} order_credit_limit  FROM {Order As ord JOIN PaymentMode AS paym ON {ord.paymentmode} = {paym.pk} JOIN BaseSite AS basesite ON {ord.site} = {basesite.pk} JOIN ShipmentDate AS shipdt ON {ord.shipmentdate} = {shipdt.pk}}"");"
+
+
+
 SELECT {ord.pk} order_pk, {ord.code} order_code, {paym.paymentcondition} payment_condition, {paym.paymentform} payment_form, {paym.minimumordervalue} payment_minimum_order_value, {paym.salesorganization} payment_sales_organization, {ord.totalprice} order_total_price, {ord.user}  order_user,{basesite.uid} base_site, {ord.purchaseordernumber} order_purchase_order_number, {ord.totalpricewithst} order_total_price_with_st, {shipdt.salesregion} shipmentdate_sales_region, {shipdt.salesorganization} shipmentdate_sales_organization, {shipdt.shipdate} shipmentdate_date, {shipdt.shipdatelimit} shipmentdate_date_limit, {ord.totalst} order_total_st, {ord.erpordernumber} order_erp_number, {ord.creditlimit} order_credit_limit  FROM {Order As ord JOIN PaymentMode AS paym ON {ord.paymentmode} = {paym.pk} JOIN BaseSite AS basesite ON {ord.site} = {basesite.pk} JOIN ShipmentDate AS shipdt ON {ord.shipmentdate} = {shipdt.pk}}
