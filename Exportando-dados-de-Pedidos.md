@@ -16,7 +16,8 @@ insert_update BaseSite; pk[unique=true]; uid
 insert_update ShipmentDate; pk[unique=true]; salesregion; salesorganization; shipdate; shipdatelimit
 "#% impex.exportItemsFlexibleSearch(""select {s.pk}, {s.salesregion}, {s.salesorganization}, {s.shipdate}, {s.shipdatelimit} from {ShipmentDate AS s}"");"
 
-## Order
+## Order     
+Atenção: Use intervalo para arquivos menores!
 
 "#% impex.setTargetFile( ""order.csv"" , true );"
 insert_update Order; pk[unique=true]; code ; creationtime; paymentmode; totalprice; user; site; purchaseordernumber; totalpricewithst; shipmentdate; totalst; erpordernumber; creditlimit
