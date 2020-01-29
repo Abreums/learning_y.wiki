@@ -1,6 +1,11 @@
+## Recupera descrições da segmentação fiscal (não estão vinculados aos pedidos por chave primária)
+
 "#% impex.setTargetFile( ""segmentacaofiscal.csv"" , true );"
 INSERT_UPDATE SegmentacaoFiscal; pk[unique=true]; code ;description[lang=pt]
 "#% impex.exportItemsFlexibleSearch(""SELECT {sf.pk}, {sf.code}, {sf.description[pt]} FROM {SegmentacaoFiscal AS sf}"");"
+
+
+## Recupera os pedidos
 
 
 "#% impex.setTargetFile( ""order.csv"" , true );"
@@ -11,3 +16,10 @@ INSERT_UPDATE Order; pk[unique=true]; code ;creationtime; paymentmode(PaymentMod
 
 
 
+## Recupera os conteúdos das Entries dos pedidos
+
+"#% impex.setTargetFile( ""orderentry.csv"" , true );"
+
+INSERT_UPDATE OrderEntry; pk[unique=true]; order; order(Order.code); product(Product.code); product(Product.name[lang=pt]); product(Product.commercialName); quantity; desiredquantity; confirmedquantity; confirmedquantitysim; unit(Unit.code); baseprice;totalprice;tablepricekg;tablepricecx;tablepriceun;totalpricewithst; totaltableprice; totalentrynetweight; totalentrygrossweight; refusalreason; reasondescription; confirmedquantityinorder; totalentrydiscount; selectedsimilar; orderentrystatus(OfflineStatusEntry.Code); negotiatedpricevalues(NegotiatedPriceValues.percentvalue); negotiatedpricevalues(NegotiatedPriceValues.absolutevalue); negotiatedpricevalues(NegotiatedPriceValues.secondaryabsolutevalue)
+
+"#% impex.exportItemsFlexibleSearch(""SELECT {ae.pk}, {ae.order}, {o.code}, {p.code}, {p.name[pt]}, {p.commercialname}, {ae.quantity}, {ae.desiredquantity}, {ae.confirmedquantity}, {ae.confirmedquantitysim}, {u.code}, {ae.baseprice}, {ae.totalprice}, {ae.tablepricekg}, {ae.tablepricecx}, {ae.tablepriceun}, {ae.totalpricewithst}, {ae.totaltableprice}, {ae.totalentrynetweight}, {ae.totalentrygrossweight}, {ae.refusalreason}, {ae.reasondescription}, {ae.confirmedquantityinorder}, {ae.totalentrydiscount}, {ae.selectedsimilar}, {off.Code}, {n.percentvalue}, {n.absolutevalue}, {n.secondaryabsolutevalue} FROM {AbstractOrderEntry AS ae JOIN Order AS o ON {ae.order}={o.pk} JOIN Product AS p ON {ae.product}={p.pk} JOIN Unit AS u ON {ae.unit}={u.pk} JOIN OfflineStatusEntry as off ON {ae.orderentrystatus}={off.pk} JOIN NegotiatedPriceValues AS n ON {ae.negotiatedpricevalues}={n.pk}}"");"
